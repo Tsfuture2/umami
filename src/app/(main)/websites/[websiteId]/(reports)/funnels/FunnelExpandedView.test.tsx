@@ -72,9 +72,9 @@ describe('FunnelModal', () => {
     );
     expect(
       within(within(dialog).getByRole('tabpanel', { name: 'Steps' }))
-        .getAllByText(/^\d+%$/)
+        .getAllByText(/^[\d.]+%$/)
         .map(el => el.textContent),
-    ).toEqual(['100%', '72%', '51%', '28%']);
+    ).toEqual(['100%', '72.02%', '50.97%', '27.98%']);
     expect(within(dialog).queryByText('From previous step')).not.toBeInTheDocument();
     expect(within(dialog).queryByText('Biggest drop-off')).not.toBeInTheDocument();
 
@@ -123,17 +123,17 @@ describe('FunnelModal', () => {
     // mobile: 1000 -> 500 -> 300 -> 100, each measured against the 100% first step.
     expect(
       within(within(dialog).getByRole('tabpanel', { name: 'Breakdown' }))
-        .getAllByText(/^\d+%$/)
+        .getAllByText(/^[\d.]+%$/)
         .map(el => el.textContent),
     ).toEqual(['100%', '50%', '30%', '10%', '10%']);
   });
 
   // 82 of 16,000 must not read as 1% or 0%, the same as the normal funnel view.
-  test('keeps one decimal for conversion below 1%', async () => {
+  test('keeps decimals for conversion below 1%', async () => {
     renderFunnel('Signup', funnel([16000, 82]));
 
     const dialog = await screen.findByRole('dialog', { name: 'Signup' });
 
-    expect(within(dialog).getAllByText('0.5%').length).toBeGreaterThan(0);
+    expect(within(dialog).getAllByText('0.51%').length).toBeGreaterThan(0);
   });
 });

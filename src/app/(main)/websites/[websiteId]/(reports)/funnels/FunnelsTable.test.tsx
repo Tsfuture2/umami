@@ -23,7 +23,7 @@ const funnels = [
 ] as FunnelOverviewItem[];
 
 describe('FunnelsTable', () => {
-  // Conversion is the last step against the first: 347 of 1240 is 28%.
+  // Conversion is the last step against the first: 347 of 1240 is 27.98%.
   test('summarizes each funnel by its steps and end-to-end conversion', () => {
     render(<FunnelsTable websiteId="website-1" data={funnels} />, {
       route: '/websites/website-1/funnels',
@@ -34,7 +34,7 @@ describe('FunnelsTable', () => {
     expect(screen.getByText('purchase')).toBeInTheDocument();
     expect(screen.getByTitle('/pricing → /cart → purchase')).toBeInTheDocument();
     expect(screen.getByText('347 / 1.24k')).toBeInTheDocument();
-    expect(screen.getByText('28%')).toBeInTheDocument();
+    expect(screen.getByText('27.98%')).toBeInTheDocument();
   });
 
   test('shows a dash for a funnel without stats', () => {
@@ -43,7 +43,7 @@ describe('FunnelsTable', () => {
     });
 
     expect(screen.getAllByText('-')).toHaveLength(2);
-    expect(screen.queryByText('28%')).not.toBeInTheDocument();
+    expect(screen.queryByText('27.98%')).not.toBeInTheDocument();
   });
 
   test('links each funnel to its detail on the same page', () => {
